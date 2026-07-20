@@ -150,13 +150,13 @@ export default {
 }
 
 .filter-select:hover {
-  border-color: #94a3b8;
+  border-color: var(--color-border-strong);
 }
 
 .filter-select:focus {
   outline: none;
   border-color: var(--color-accent-focus);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-focus) 20%, transparent);
 }
 
 .reset-filters-btn {

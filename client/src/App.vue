@@ -20,6 +20,7 @@
       </nav>
 
       <div class="sidebar-footer">
+        <ThemeToggle />
         <LanguageSwitcher />
         <ProfileMenu
           @show-profile-details="showProfileDetails = true"
@@ -58,11 +59,13 @@ import { ref, onMounted, computed } from 'vue'
 import { api } from './api'
 import { useAuth } from './composables/useAuth'
 import { useI18n } from './composables/useI18n'
+import { useTheme } from './composables/useTheme'
 import FilterBar from './components/FilterBar.vue'
 import ProfileMenu from './components/ProfileMenu.vue'
 import ProfileDetailsModal from './components/ProfileDetailsModal.vue'
 import TasksModal from './components/TasksModal.vue'
 import LanguageSwitcher from './components/LanguageSwitcher.vue'
+import ThemeToggle from './components/ThemeToggle.vue'
 
 export default {
   name: 'App',
@@ -71,11 +74,16 @@ export default {
     ProfileMenu,
     ProfileDetailsModal,
     TasksModal,
-    LanguageSwitcher
+    LanguageSwitcher,
+    ThemeToggle
   },
   setup() {
     const { currentUser } = useAuth()
     const { t } = useI18n()
+    const { initTheme } = useTheme()
+
+    // Apply persisted/OS theme before first paint (sets <html data-theme>).
+    initTheme()
 
     // Data-driven sidebar nav. Icons are inline 24x24 stroke SVGs that inherit
     // the nav item's currentColor (no icon library dependency).

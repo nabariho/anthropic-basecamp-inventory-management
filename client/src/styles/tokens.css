@@ -1,9 +1,13 @@
 /*
  * SaaS design tokens for the Inventory Management app.
- * Role names come from the vue-saas-sidebar-redesign reference; VALUES are mapped onto
- * this app's existing slate/blue palette (systematized, not rebranded).
- * Imported once at the top of src/main.js. Everything else consumes var(--…).
+ * Role names come from the vue-saas-sidebar-redesign reference.
+ * Palette: Anthropic "Clay" accent on a neutral slate surface system.
+ * Two themes: default is LIGHT (:root); dark is applied via [data-theme="dark"]
+ * (set by useTheme.js on <html>). Everything else consumes var(--…).
+ * Imported once at the top of src/main.js.
  */
+
+/* ---- LIGHT THEME (default) ---- */
 :root {
   /* Surfaces & background */
   --color-bg: #f8fafc;            /* app canvas behind content */
@@ -14,24 +18,24 @@
 
   /* Text */
   --color-text: #0f172a;         /* primary heading */
-  --color-text-body: #1e293b;    /* body base (existing body color) */
+  --color-text-body: #1e293b;    /* body base */
   --color-text-secondary: #334155;
   --color-text-muted: #64748b;   /* captions, inactive nav */
   --color-text-th: #475569;      /* table header text */
 
-  /* Accent (primary brand action / active nav) */
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-accent-focus: #3b82f6; /* focus ring / input focus border */
-  --color-accent-soft: #eff6ff;  /* active-nav background */
+  /* Accent — Anthropic Clay */
+  --color-accent: #c15f3c;         /* primary action / active nav text */
+  --color-accent-hover: #a94e2e;   /* hover / pressed */
+  --color-accent-focus: #d97757;   /* focus ring / input focus border */
+  --color-accent-soft: #fbf0eb;    /* active-nav background, soft fills */
   --color-accent-contrast: #ffffff;
-  --color-accent-strong: #1e40af;/* avatar gradient end */
+  --color-accent-strong: #8a3d22;  /* gradient end / deep accent */
 
   /* Status */
   --color-success: #059669;
   --color-success-soft: #ecfdf5;
   --color-warning: #d97706;
-  --color-warning-strong: #ea580c;  /* stat-card warning value */
+  --color-warning-strong: #ea580c;
   --color-warning-soft: #fffbeb;
   --color-danger: #dc2626;
   --color-danger-soft: #fef2f2;
@@ -40,8 +44,17 @@
   --badge-success-bg: #d1fae5;   --badge-success-text: #065f46;
   --badge-warning-bg: #fed7aa;   --badge-warning-text: #92400e;
   --badge-danger-bg: #fecaca;    --badge-danger-text: #991b1b;
-  --badge-info-bg: #dbeafe;      --badge-info-text: #1e40af;
-  --badge-neutral-bg: #e0e7ff;   --badge-neutral-text: #3730a3;
+  --badge-info-bg: #ffe4d6;      --badge-info-text: #9a3d22;   /* clay-tinted "info" */
+  --badge-neutral-bg: #e2e8f0;   --badge-neutral-text: #334155;
+
+  /* Chart palette (order-health donut, bars, KPI progress) */
+  --chart-delivered: #059669;    /* green */
+  --chart-shipped: #d97757;      /* clay (was blue) */
+  --chart-processing: #f59e0b;   /* amber */
+  --chart-backordered: #dc2626;  /* red */
+  --chart-track: #e2e8f0;        /* donut/track background */
+  --chart-bar: #94a3b8;          /* neutral category bars */
+  --chart-axis: #94a3b8;
 
   /* Spacing scale (4px base) */
   --space-1: 0.25rem;  /*  4px */
@@ -60,9 +73,9 @@
   --radius-full: 999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.10);
 
   /* Layout sizing */
   --sidebar-width: 260px;
@@ -73,4 +86,63 @@
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --transition: 0.2s ease;
+
+  color-scheme: light;
+}
+
+/* ---- DARK THEME ---- */
+:root[data-theme="dark"] {
+  /* Surfaces & background */
+  --color-bg: #0f1115;
+  --color-surface: #171a21;
+  --color-surface-2: #21262f;
+  --color-border: #2a313c;
+  --color-border-strong: #3a424f;
+
+  /* Text */
+  --color-text: #f1f5f9;
+  --color-text-body: #e2e8f0;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-th: #94a3b8;
+
+  /* Accent — brightened Clay so it pops on dark surfaces */
+  --color-accent: #e08c6d;
+  --color-accent-hover: #eba184;
+  --color-accent-focus: #d97757;
+  --color-accent-soft: #3a2620;    /* clay-tinted dark active-nav bg */
+  --color-accent-contrast: #1a120e;
+  --color-accent-strong: #c15f3c;
+
+  /* Status (slightly brighter for dark bg) */
+  --color-success: #34d399;
+  --color-success-soft: #0d2b22;
+  --color-warning: #fbbf24;
+  --color-warning-strong: #fb923c;
+  --color-warning-soft: #2a2011;
+  --color-danger: #f87171;
+  --color-danger-soft: #2c1719;
+
+  /* Badge pairs (dark: muted fill + bright text) */
+  --badge-success-bg: #0d3a2c;   --badge-success-text: #6ee7b7;
+  --badge-warning-bg: #3a2c10;   --badge-warning-text: #fcd34d;
+  --badge-danger-bg: #3a1a1c;    --badge-danger-text: #fca5a5;
+  --badge-info-bg: #3a2620;      --badge-info-text: #e5a487;
+  --badge-neutral-bg: #2a313c;   --badge-neutral-text: #cbd5e1;
+
+  /* Chart palette */
+  --chart-delivered: #34d399;
+  --chart-shipped: #e08c6d;
+  --chart-processing: #fbbf24;
+  --chart-backordered: #f87171;
+  --chart-track: #2a313c;
+  --chart-bar: #64748b;
+  --chart-axis: #64748b;
+
+  /* Shadows read stronger on dark */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
 }
